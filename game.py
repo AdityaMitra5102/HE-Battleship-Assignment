@@ -189,7 +189,7 @@ def initiate_players(player_names: list[str]) -> list[Player]:
 
 def play_game(player_names: list[str]) -> list[str]:
     players = initiate_players(player_names)
-    completions = set()
+    completions = []
     turn = 0
     while len(completions) < len(players)-1:
         turn = turn % len(players)
@@ -198,12 +198,10 @@ def play_game(player_names: list[str]) -> list[str]:
             current_player.game_turn()
             if current_player.game_over:
                 if current_player not in completions:
-                    completions.add(current_player)
+                    completions.append(current_player)
         turn = turn+1
-    completed_player_names = []
-    for p in completions:
-        completed_player_names.append(p.name)
-
+    return completions
+    	
 def main() -> None:
     player_names = ["Alice", "Bob"]
     ranklist = play_game(player_names)

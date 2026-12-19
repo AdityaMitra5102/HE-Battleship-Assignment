@@ -44,9 +44,6 @@ class PickCell(App[tuple[int, int] | None]):
             return
         self.exit((row, col))
 
-    def on_data_table_cell_highlighted(self, event: DataTable.CellHighlighted) -> None:
-        if self.ready:
-            self._pick((event.coordinate.row, event.coordinate.column))
 
     def on_data_table_cell_selected(self, event: DataTable.CellSelected) -> None:
         self._pick((event.coordinate.row, event.coordinate.column))
